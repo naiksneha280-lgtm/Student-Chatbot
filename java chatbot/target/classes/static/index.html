@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliBot – Multi-Domain Technical AI Assistant</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="bot-badge">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>IntelliBot Core</span>
+                </div>
+                <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-layer-group"></i> Specialized Rooms</h3>
+                <div class="category-chips">
+                    <button class="chip active" data-category="Java Programming"><i class="fa-brands fa-java"></i> Java</button>
+                    <button class="chip" data-category="Python Programming"><i class="fa-brands fa-python"></i> Python</button>
+                    <button class="chip" data-category="Artificial Intelligence"><i class="fa-solid fa-microchip"></i> AI & NLP</button>
+                    <button class="chip" data-category="Machine Learning"><i class="fa-solid fa-chart-line"></i> Machine Learning</button>
+                    <button class="chip" data-category="Database Management Systems"><i class="fa-solid fa-database"></i> DBMS & SQL</button>
+                    <button class="chip" data-category="Computer Networks"><i class="fa-solid fa-network-wired"></i> Networks</button>
+                    <button class="chip" data-category="JavaScript"><i class="fa-brands fa-js"></i> JavaScript</button>
+                    <button class="chip" data-category="HTML and CSS"><i class="fa-brands fa-css3-alt"></i> HTML & CSS</button>
+                    <button class="chip" data-category="ALL"><i class="fa-solid fa-globe"></i> All Topics</button>
+                </div>
+            </div>
+
+            <!-- Recent Questions for Active Language -->
+            <div class="sidebar-section history-section">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> <span id="historyHeaderTitle">Java Questions</span></h3>
+                <ul class="sidebar-history-list" id="sidebarHistoryList">
+                    <li class="history-empty">No searches yet in this room.</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-circle-info"></i> Project Details</h3>
+                <div class="info-card">
+                    <p><strong>Internship:</strong> Final-Year BCA</p>
+                    <p><strong>Stack:</strong> Java 23, Spring Boot</p>
+                    <p><strong>NLP:</strong> Stanford CoreNLP</p>
+                    <p><strong>Database:</strong> MySQL 8.0</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-sidebar" id="openAnalyticsBtn">
+                    <i class="fa-solid fa-chart-pie"></i> View Analytics
+                </button>
+                <button class="btn-sidebar danger" id="clearChatBtn">
+                    <i class="fa-solid fa-trash-can"></i> Clear Room History
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Top Navbar -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="avatar-header" id="headerAvatar">
+                        <i class="fa-brands fa-java" id="headerIcon"></i>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="header-info">
+                        <h2>IntelliBot <span class="badge-nlp" id="roomBadge">Java Specialization</span></h2>
+                        <p class="subtitle" id="roomSubtitle">Dedicated assistant for Java programming, JVM, Spring Boot & OOP</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn stop-tts-btn" id="stopTtsBtn" title="Stop Audio Narration (or press Esc)">
+                        <i class="fa-solid fa-circle-stop"></i> <span class="stop-btn-text">Stop Audio</span>
+                    </button>
+                    <button class="action-btn" id="ttsToggleBtn" title="Toggle Voice Narration">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button class="action-btn" id="themeToggleBtn" title="Project Info">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome Banner (Dynamically Configured per Room) -->
+                <div class="welcome-card" id="welcomeCard">
+                    <div class="welcome-icon" id="welcomeIcon">
+                        <i class="fa-brands fa-java"></i>
+                    </div>
+                    <h3 id="welcomeTitle">Welcome to the Java Room!</h3>
+                    <p id="welcomeDesc">Ask any question specifically about Java: OOP, JVM, Memory Management, Spring Boot, Collections, and Exception Handling.</p>
+                    <div class="quick-prompts" id="quickPrompts">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (Hidden by default) -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="bot-typing-avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="typing-text">IntelliBot is thinking...</span>
+            </div>
+
+            <!-- Suggested Questions Bar -->
+            <div class="suggestions-bar" id="suggestionsBar">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="input-container">
+                <form id="chatForm" class="chat-form">
+                    <button type="button" class="btn-voice" id="voiceBtn" title="Voice Input (Speech-to-Text)">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="userInput" placeholder="Ask any Java question... (e.g. What are the four pillars of OOP?)" autocomplete="off" required>
+                    <button type="submit" class="btn-send" id="sendBtn" title="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Analytics & Admin Modal -->
+    <div class="modal-overlay" id="analyticsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-chart-line"></i> IntelliBot System Analytics</h3>
+                <button class="modal-close" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h4 id="statFaqs">60+</h4>
+                        <p>Knowledge Base FAQs</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-comments"></i>
+                        <h4 id="statMessages">0</h4>
+                        <p>Total User Chats Logged</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h4>Stanford CoreNLP</h4>
+                        <p>NLP Processing Engine</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-database"></i>
+                        <h4>MySQL 8.0</h4>
+                        <p>Relational Persistence</p>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Internship Project Highlights</h4>
+                    <ul class="highlight-list">
+                        <li><strong>Multi-Domain Specialization:</strong> Dedicated room routing for Java, Python, AI, DBMS, etc.</li>
+                        <li><strong>Room-Specific History:</strong> Preserves persistent conversation history uniquely per language.</li>
+                        <li><strong>TF-IDF & Cosine Similarity:</strong> Computes document-frequency vectors across knowledge base.</li>
+                        <li><strong>Confidence Score:</strong> Displays exact statistical confidence percentage with each reply.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

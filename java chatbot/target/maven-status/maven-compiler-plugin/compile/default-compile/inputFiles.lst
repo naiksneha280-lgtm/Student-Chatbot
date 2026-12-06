@@ -1,0 +1,14 @@
+D:\java chatbot\src\main\java\com\intellibot\nlp\SimilarityMatcher.java
+D:\java chatbot\src\main\java\com\intellibot\service\GeminiService.java
+D:\java chatbot\src\main\java\com\intellibot\IntelliBotApplication.java
+D:\java chatbot\src\main\java\com\intellibot\model\FAQ.java
+D:\java chatbot\src\main\java\com\intellibot\repository\ChatMessageRepository.java
+D:\java chatbot\src\main\java\com\intellibot\model\ChatResponse.java
+D:\java chatbot\src\main\java\com\intellibot\model\ChatMessage.java
+D:\java chatbot\src\main\java\com\intellibot\nlp\TextProcessor.java
+D:\java chatbot\src\main\java\com\intellibot\controller\ChatController.java
+D:\java chatbot\src\main\java\com\intellibot\service\ChatService.java
+D:\java chatbot\src\main\java\com\intellibot\nlp\IntentRecognizer.java
+D:\java chatbot\src\main\java\com\intellibot\repository\FAQRepository.java
+D:\java chatbot\src\main\java\com\intellibot\service\DatabaseSeeder.java
+D:\java chatbot\src\main\java\com\intellibot\model\ChatRequest.java

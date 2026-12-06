@@ -1,0 +1,3 @@
+@echo off
+REM IntelliBot One-Click Runner for Windows
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0run.ps1"
